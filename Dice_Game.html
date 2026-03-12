@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg=="
+        type="image/png">
+    <title>Start-Dice_Game</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-div {
+            width: 95vw;
+            height: auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-direction: column;
+            /* background-color: red; */
+            padding: 20px;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        }
+
+        .result-part {
+            width: 100%;
+            height: 20%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 40px;
+            /* background-color: pink; */
+        }
+
+        .dice-part {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            height: 50%;
+            gap: 15px;
+            /* background-color: green; */
+        }
+
+        .dice-part span {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .dice-part button {
+            border: none;
+            border-radius: 15px;
+        }
+
+        .dice-part button :hover {
+            cursor: pointer;
+        }
+
+        .dice-part button img {
+            width: 180px;
+            height: 180px;
+        }
+
+        .dice-part button {
+            cursor: pointer;
+        }
+
+        .rule-part {
+            display: flex;
+            align-items: start;
+            flex-direction: column;
+            width: 48%;
+            height: 20%;
+            background-color: rgb(241, 223, 237);
+            padding: 20px;
+            visibility: hidden;
+        }
+
+        .score-text {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .score-text .score {
+            font-size: 4rem;
+        }
+
+        .btn-div button {
+            padding: 15px 20px 15px 20px;
+            border-radius: 0px;
+            border-radius: 1px;
+            font-size: 1.2rem;
+            background-color: white;
+            font-weight: 700;
+        }
+
+        .btn-div button:hover {
+            cursor: pointer;
+            background-color: #f3f0f0fa;
+            border: 2px solid rgb(28, 91, 228);
+
+        }
+
+        .btn-div {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .select-number {
+            display: flex;
+            gap: 5px;
+            align-items: end;
+            flex-direction: column;
+        }
+
+        .result-part span {
+            font-weight: 600;
+        }
+
+        .dice-part .reset-btn {
+            font-size: 1rem;
+            padding: 10px 35px;
+            background-color: rgb(251, 248, 248);
+            color: rgb(1, 4, 7);
+            font-weight: 600;
+            border: 2px solid rgb(10, 1, 1);
+            border-radius: 5px;
+        }
+
+        .dice-part .rule-btn {
+            font-size: 1rem;
+            padding: 10px 35px;
+            background-color: rgb(0, 0, 0);
+            color: rgb(243, 245, 247);
+            font-weight: 600;
+            border: 2px solid rgb(10, 1, 1);
+            border-radius: 5px;
+        }
+
+        .select-number .alart_M {
+            visibility: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-div">
+
+        <div class="result-part">
+
+            <div class="score-text">
+                <span class="score">0</span>
+                <h2>Total Score</h1>
+            </div>
+
+            <div class="select-number">
+                <span style="color: red;" class="alart_M">You have not selected any number</span>
+                <div class="btn-div">
+                    <button class="btn">1</button>
+                    <button class="btn">2</button>
+                    <button class="btn">3</button>
+                    <button class="btn">4</button>
+                    <button class="btn">5</button>
+                    <button class="btn">6</button>
+                </div>
+                <span>Select Number</span>
+            </div>
+
+        </div>
+
+        <div class="dice-part">
+            <button class="img-btn"><img class="img" src="images/dice_1.png" alt="dice"></button>
+            <span>Click on Dice to roll </span>
+            <button class="reset-btn">Reset Score</button>
+            <button class="rule-btn">Show Rules</button>
+        </div>
+
+        <div class="rule-part">
+            <h3 style="margin-bottom: 15px;">How to play dice game</h1>
+                <span>1. Select any number</span>
+                <span>2. Click on dice image</span>
+                <span>3. After click on dice if selected number is equal to dice number you will get same point as
+                    dice</span>
+                <span>4. If you get wrong guess then 2 point will be dedcuted</span>
+        </div>
+    </div>
+
+    <script>
+
+        function gameRule() {
+            let rule_btn = document.querySelector('.rule-btn');
+
+            rule_btn.addEventListener('click', (e) => {
+                let rule = document.querySelector('.rule-part');
+                if (e.target.innerText === 'Show Rules') {
+                    e.target.innerText = 'Hide Rules'
+                    rule.style.visibility = 'visible'
+                }
+                else {
+                    e.target.innerText = 'Show Rules'
+                    rule.style.visibility = 'hidden'
+                }
+            })
+        }
+
+        gameRule()
+
+        let dice_number = null
+        let user_input = null
+        let current_score = 0
+
+        function gameLogic() {
+            let img_btn = document.querySelector('.img-btn');
+            let img = document.querySelector('.img')
+            let btn = document.querySelectorAll('.btn');
+            let alart_message = document.querySelector('.alart_M');
+            score_text = document.querySelector('.score');
+
+            btn.forEach((btns) => {
+                btns.addEventListener('click', (event) => {
+                    user_input = parseInt(event.target.innerText)
+                    alart_message.style.visibility = 'hidden';
+                    // console.log('User chose:', user_input);
+
+                });
+            });
+            img_btn.addEventListener('click', () => {
+                if (user_input === null) {
+                    alart_message.style.visibility = 'visible';
+                    return;
+                }
+                dice_number = Math.floor(Math.random() * 6) + 1;
+                // console.log(dice_number);
+
+                img.src = `images/dice_${dice_number}.png`;
+
+                if (user_input === dice_number) {
+                    // current_score = current_score + dice_number; // This score increase with current value...
+                    current_score = dice_number;
+                    score_text.innerText = current_score
+                    score_text.style.color = 'green'
+                    // console.log('you win');
+                }
+                else {
+                    current_score -= 2;
+                    score_text.innerText = current_score
+                    score_text.style.color = 'red'
+                    // console.log('you not win');
+
+                }
+                reset();
+
+            });
+        }
+        gameLogic()
+
+
+
+        function reset() {
+            dice_number = null
+            user_input = null
+        }
+
+        function resetBtn() {
+            let reset = document.querySelector('.reset-btn');
+            score_text = document.querySelector('.score')
+            reset.addEventListener('click', () => {
+                dice_number = null;
+                user_input = null;
+                current_score = 0;
+                score_text.innerText = current_score;
+                score_text.style.color = 'black'
+            })
+            
+        }
+        resetBtn()
+
+
+
+    </script>
+</body>
+
+</html>
